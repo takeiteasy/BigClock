@@ -44,7 +44,7 @@ class AppView: NSView {
     init(frame: NSRect, minOpacity: Double, maxOpacity: Double) {
         self.minOpacity = minOpacity
         self.maxOpacity = maxOpacity
-        self.currentOpacity = minOpacity
+        self.currentOpacity = maxOpacity
         super.init(frame: frame)
         addTrackingRect(visibleRect, owner: self, userData: nil, assumeInside: false)
     }
@@ -58,11 +58,11 @@ class AppView: NSView {
     }
 
     override func mouseEntered(with event: NSEvent) {
-        fadeState = .fadeIn
+        fadeState = .fadeOut
     }
 
     override func mouseExited(with event: NSEvent) {
-        fadeState = .fadeOut
+        fadeState = .fadeIn
     }
 }
 
